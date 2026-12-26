@@ -1,0 +1,87 @@
+- name: swe_bench
+  sandbox:
+    provider: openyuanrong
+    runtime_timeout: 7200
+    sandbox_kwargs:
+      env:
+        YR_TUNNEL_HTTP_TIMEOUT: '1200'
+      cpu: 500
+      memory: 1024
+      create_timeout: 300
+      schedule_timeout: 180
+      proxy_port: 38197
+      add_to_path:
+      - /opt/claude-code/bin
+      - /opt/miniconda3/envs/testbed/bin
+      - /opt/miniconda3/bin
+      mounts:
+      - target: /opt/claude-code
+        image_url: 7.192.168.26:8091/openyuanrong/claude-code-tool:latest
+  agent:
+    name: claude_code
+    max_turns: 150
+    run_timeout: 5400
+    extra_env:
+      DISABLE_COMPACT: '1'
+      DISABLE_AUTO_COMPACT: '1'
+      BASH_MAX_OUTPUT_LENGTH: '8000'
+      CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS: '6000'
+      CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT: '1'
+      CLAUDE_CODE_SIMPLE: '1'
+      CONDA_PREFIX: /opt/miniconda3/envs/testbed
+      CONDA_DEFAULT_ENV: testbed
+      CLAUDE_CODE_MAX_CONTEXT_TOKENS: '136000'
+      CLAUDE_CODE_AUTO_COMPACT_WINDOW: '120000'
+  prompt_template: &id001
+  - role: user
+    content: "You are fixing a bug in the repository at /testbed (all dependencies\
+      \ installed).\nDo not modify or add any test files — the tests for the fix already\
+      \ exist.\n\nThe issue to fix:\n\n<issue_description>\n{problem_statement}\n\
+      </issue_description>\n\nConstraints:\n- Change non-test source files only. Keep\
+      \ the change minimal and targeted.\n- Do not commit.\n\nYou must finish with\
+      \ direct evidence from running code: reproduce the issue\nbefore fixing; after\
+      \ your change, re-run the reproduction and run the specific\ntests that exercise\
+      \ the changed behavior, and confirm they pass. Your final\nmessage must state\
+      \ which tests you ran and their outcome.\n\nKeep tool output focused:\n- Search\
+      \ for relevant symbols or error messages first, then read only the\n  surrounding\
+      \ code. Start with 100-150 lines and expand when necessary.\n- Avoid dumping\
+      \ entire files, directory trees, or complete test logs.\n- Run the specific\
+      \ tests relevant to the change. For pytest, prefer\n  concise output such as\
+      \ -q --tb=short when sufficient for diagnosis.\n- If output is truncated, inspect\
+      \ the relevant range of the saved output\n  instead of printing the entire output\
+      \ again."
+- name: swe_rebench
+  sandbox:
+    provider: openyuanrong
+    runtime_timeout: 7200
+    sandbox_kwargs:
+      env:
+        YR_TUNNEL_HTTP_TIMEOUT: '1200'
+      cpu: 500
+      memory: 1024
+      create_timeout: 300
+      schedule_timeout: 180
+      proxy_port: 38197
+      add_to_path:
+      - /opt/claude-code/bin
+      - /opt/miniconda3/envs/testbed/bin
+      - /opt/miniconda3/bin
+      mounts:
+      - target: /opt/claude-code
+        image_url: 7.192.168.26:8091/openyuanrong/claude-code-tool:latest
+  agent:
+    name: claude_code
+    max_turns: 150
+    run_timeout: 5400
+    extra_env:
+      DISABLE_COMPACT: '1'
+      DISABLE_AUTO_COMPACT: '1'
+      BASH_MAX_OUTPUT_LENGTH: '8000'
+      CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS: '6000'
+      CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT: '1'
+      CLAUDE_CODE_SIMPLE: '1'
+      CONDA_PREFIX: /opt/miniconda3/envs/testbed
+      CONDA_DEFAULT_ENV: testbed
+      CLAUDE_CODE_MAX_CONTEXT_TOKENS: '136000'
+      CLAUDE_CODE_AUTO_COMPACT_WINDOW: '120000'
+  prompt_template: *id001

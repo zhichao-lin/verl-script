@@ -1,0 +1,45 @@
+working_dir: ./
+excludes:
+  - "verl-SpeCo/extra-info/"
+  - "uni-agent/extra-info/"
+  - "outputs/"
+  - "verl-SpeCo/outputs/"
+  - "uni-agent/outputs/"
+  - "uni-agent/tensorboard_log/"
+  - ".git/"
+  - "__pycache__/"
+  - ".pytest_cache/"
+  - ".ruff_cache/"
+  - ".mypy_cache/"
+  - "logs/"
+  - "ckpts/"
+  - "wandb/"
+  - "*.pt"
+  - "*.pth"
+  - "*.safetensors"
+
+env_vars:
+  # Ray workers do not inherit the launcher shell. Keep uni-agent and pd1225/verl
+  # importable after a Ray head restart clears its runtime-environment cache.
+  PYTHONPATH: "/home/lzc/pd1225/uni-agent:/home/lzc/pd1225/verl"
+  GIT_SSL_NO_VERIFY: "true"
+  HCCL_HOST_SOCKET_PORT_RANGE: "auto"
+  HCCL_NPU_SOCKET_PORT_RANGE: "auto"
+
+  OPENYUANRONG_SERVER_ADDRESS: "sandbox_ip:port"
+  OPENYUANRONG_TLS: "0"
+  OPENYUANRONG_GATEWAY_ADDRESS: "sandbox_ip:port"
+  OPENYUANRONG_TOKEN: "xxx.xxx.xxx"
+  OPENYUANRONG_TUNNEL_SSL_VERIFY: "0"
+  USE_OPENYUANRONG_SDK: "1"
+  TRANSFER_QUEUE_ENABLE: "1"
+  SANDBOX_NAME_PREFIX: "cc-yuanrong-lzc-"
+
+  AKERNEL_SERVER_ADDRESS: "sandbox_ip:port"
+  AKERNEL_GATEWAY_ADDRESS: "sandbox_ip:port"
+  AKERNEL_TOKEN: "xxx.xxx.xxx"
+
+  YR_ENABLE_HTTP_PROXY: "true"
+  NO_PROXY: "localhost,127.0.0.1,::1,80.5.1.33,80.5.1.34,80.5.1.35,80.5.1.36,80.5.1.37,80.5.1.38,80.5.1.39,80.5.1.40"
+  no_proxy: "localhost,127.0.0.1,::1,80.5.1.33,80.5.1.34,80.5.1.35,80.5.1.36,80.5.1.37,80.5.1.38,80.5.1.39,80.5.1.40"
+  WANDB_MODE: "disabled"

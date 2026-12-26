@@ -52,6 +52,23 @@
 #   TP=2 PP=1 CP=1 EP=8 ETP=1 GEN_TP=8
 #
 
+# Fail before delay, process cleanup, or Ray start if the KV pool package is missing.
+if ! python3 - <<'PY'
+from importlib.metadata import PackageNotFoundError, distribution
+import sys
+
+name = "mooncake-transfer-engine-npu"
+try:
+    dist = distribution(name)
+except PackageNotFoundError:
+    print(f"当前环境没有安装 {name}", file=sys.stderr)
+    sys.exit(1)
+print(f"{dist.metadata['Name']} {dist.version}")
+PY
+then
+    exit 1
+fi
+
 DELAY_HOURS=${DELAY_HOURS:-0}
 if awk "BEGIN {exit !(${DELAY_HOURS} > 0)}"; then
     delay_secs=$(awk "BEGIN {printf \"%d\", ${DELAY_HOURS} * 3600}")
@@ -133,20 +150,6 @@ set -xeuo pipefail
 
 echo "verl: ${VERL_SRC}"
 echo "CANN: ${ASCEND_HOME_PATH}"
-python3 - <<'PY'
-from importlib.metadata import PackageNotFoundError, distribution
-
-for name in (
-    "vllm",
-    "vllm-ascend",
-    "mooncake-transfer-engine-npu",
-):
-    try:
-        dist = distribution(name)
-    except PackageNotFoundError:
-        raise SystemExit(f"当前环境没有安装 {name}") from None
-    print(f"{dist.metadata['Name']} {dist.version}")
-PY
 
 ########################### Quick Config ###########################
 
